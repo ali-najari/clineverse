@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   QueryKey,
@@ -33,10 +33,12 @@ export function useQueryApi<
 > {
   return useQuery<TQueryFnData, AxiosError, TSelectedData>({
     queryKey,
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const { data } = await axiosInstance.get<TQueryFnData>(url, {
         ...config,
+        signal,
       });
+
       return data;
     },
     ...options,

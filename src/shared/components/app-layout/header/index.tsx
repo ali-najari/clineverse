@@ -1,7 +1,8 @@
 "use client";
 
+import GlobalSearch from "../../global-search";
 import styles from "./styles.module.scss";
-import { FiBell, FiMenu, FiSearch } from "react-icons/fi";
+import { FiBell, FiMenu } from "react-icons/fi";
 interface HeaderProps {
   onMenuClick: () => void;
 }
@@ -10,7 +11,11 @@ const Header = ({ onMenuClick }: HeaderProps) => {
   return (
     <header className={styles.header}>
       <div className={styles.header__left}>
-        <button className={styles.header__menu} aria-label="Open menu" onClick={onMenuClick}>
+        <button
+          className={styles.header__menu}
+          aria-label="Open menu"
+          onClick={onMenuClick}
+        >
           <FiMenu />
         </button>
 
@@ -19,11 +24,7 @@ const Header = ({ onMenuClick }: HeaderProps) => {
         </h1>
       </div>
 
-      <div className={styles.header__search}>
-        <FiSearch className={styles.header__searchIcon} />
-
-        <input type="text" placeholder="Search movies, series..." />
-      </div>
+      <GlobalSearch />
 
       <div className={styles.header__right}>
         <button className={styles.header__icon}>
