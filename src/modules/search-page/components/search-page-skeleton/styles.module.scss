@@ -1,0 +1,82 @@
+@use "../../../../shared/sass/variables" as *;
+
+.skeleton {
+  // width: 100%;
+  padding: 30px 5px 50px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 18px;
+  }
+
+  &__card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__poster {
+    position: relative;
+    width: 100%;
+  }
+
+  &__rating {
+    position: absolute;
+    top: 10px;
+    right: 130px;
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 38px;
+  }
+}
+
+@media (max-width: $desktop) {
+  .skeleton__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: $tablet) {
+  .skeleton__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .skeleton {
+    &__input {
+      margin-bottom: 26px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 12px;
+    }
+
+    &__pagination {
+      gap: 6px;
+      margin-top: 30px;
+    }
+  }
+}

@@ -1,0 +1,70 @@
+@use "../../../../shared/sass/colors" as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+
+  &__page,
+  &__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    background: $card-bg;
+    color: $gray-300;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover:not(:disabled) {
+      border-color: $secondary;
+      color: $secondary-light;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  &__page--active {
+    border-color: $primary;
+    background: $primary-gradient;
+    color: $black;
+    cursor: default;
+  }
+
+  &__arrow {
+    font-size: 1.15rem;
+  }
+
+  &__dots {
+    color: $gray-400;
+    padding: 0 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    gap: 5px;
+    margin-top: 30px;
+
+    &__page,
+    &__arrow {
+      width: 34px;
+      height: 34px;
+      font-size: 0.8rem;
+    }
+  }
+}

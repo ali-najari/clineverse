@@ -38,4 +38,10 @@ export const API_ROUTES = {
   get_popular_tv: `${Base_URL}/tv/popular`,
   get_top_rated_tv: `${Base_URL}/tv/top_rated`,
   get_on_the_air_tv: `${Base_URL}/tv/on_the_air`,
+
+  // Search
+  get_search_multi: `${Base_URL}/search/multi`,
+  get_search_movie: `${Base_URL}/search/movie`,
+  get_search_tv: `${Base_URL}/search/tv`,
+  get_search_person: `${Base_URL}/search/person`,
 };
