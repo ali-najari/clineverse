@@ -1,3 +1,4 @@
+@use "../../../../shared/sass/colors" as *;
 @use "../../../../shared/sass/variables" as *;
 
 .skeleton {
@@ -24,22 +25,38 @@
     gap: 28px 18px;
   }
 
+  // Mirrors MediaCard's outer container
   &__card {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 10px;
+    overflow: hidden;
+    border: 1px solid $border-color;
+    border-radius: 13px;
+    background: $card-bg;
   }
 
   &__poster {
     position: relative;
     width: 100%;
+    overflow: hidden;
   }
 
+  // Mirrors MediaCard's .rating position
   &__rating {
     position: absolute;
-    top: 10px;
-    right: 130px;
+    top: 8px;
+    left: 8px;
+  }
+
+  // Mirrors MediaCard's .cardInfo / .cardTitle spacing
+  &__info {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 40px;
+    padding: clamp(9px, 1.2vw, 13px);
   }
 
   &__pagination {
@@ -65,10 +82,6 @@
 
 @media (max-width: $mobile) {
   .skeleton {
-    &__input {
-      margin-bottom: 26px;
-    }
-
     &__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px 12px;

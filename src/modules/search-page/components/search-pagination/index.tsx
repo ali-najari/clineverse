@@ -22,10 +22,14 @@ const SearchPagination = ({
     (_, index) => startPage + index,
   );
 
+  const firstVisible = visiblePages[0];
+  const lastVisible = visiblePages[visiblePages.length - 1];
+
   return (
     <nav className={styles.pagination} aria-label="Search results pagination">
       <button
         type="button"
+        className={styles.pagination__arrow}
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         aria-label="Previous page"
@@ -33,35 +37,58 @@ const SearchPagination = ({
         <FiChevronLeft />
       </button>
 
-      {visiblePages[0] > 1 && (
+      {firstVisible > 1 && (
         <>
-          <button type="button" onClick={() => onPageChange(1)}>
+          <button
+            type="button"
+            className={styles.pagination__page}
+            onClick={() => onPageChange(1)}
+            aria-label="Page 1"
+          >
             1
           </button>
 
-          {visiblePages[0] > 2 && <span>...</span>}
+          {firstVisible > 2 && (
+            <span className={styles.pagination__dots} aria-hidden="true">
+              ...
+            </span>
+          )}
         </>
       )}
 
-      {visiblePages.map((pageNumber) => (
-        <button
-          key={pageNumber}
-          type="button"
-          className={currentPage === pageNumber ? styles.active : ""}
-          onClick={() => onPageChange(pageNumber)}
-          aria-current={currentPage === pageNumber ? "page" : undefined}
-        >
-          {pageNumber}
-        </button>
-      ))}
+      {visiblePages.map((pageNumber) => {
+        const isActive = currentPage === pageNumber;
 
-      {visiblePages[visiblePages.length - 1] < totalPages && (
+        return (
+          <button
+            key={pageNumber}
+            type="button"
+            className={`${styles.pagination__page} ${
+              isActive ? styles["pagination__page--active"] : ""
+            }`}
+            onClick={() => onPageChange(pageNumber)}
+            aria-label={`Page ${pageNumber}`}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {pageNumber}
+          </button>
+        );
+      })}
+
+      {lastVisible < totalPages && (
         <>
-          {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
-            <span>...</span>
+          {lastVisible < totalPages - 1 && (
+            <span className={styles.pagination__dots} aria-hidden="true">
+              ...
+            </span>
           )}
 
-          <button type="button" onClick={() => onPageChange(totalPages)}>
+          <button
+            type="button"
+            className={styles.pagination__page}
+            onClick={() => onPageChange(totalPages)}
+            aria-label={`Page ${totalPages}`}
+          >
             {totalPages}
           </button>
         </>
@@ -69,6 +96,7 @@ const SearchPagination = ({
 
       <button
         type="button"
+        className={styles.pagination__arrow}
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         aria-label="Next page"

@@ -1,6 +1,8 @@
 import { useQueryApi } from "@/utils/services/useQueryApi";
 import { API_ROUTES } from "@/shared/api";
-import { SearchFilter, SearchPageResponse } from "../models";
+
+import { SearchApiResponse, SearchFilter, SearchPageResponse } from "../models";
+import { normalizeSearchResponse } from "./normalize-search-response";
 
 interface UseSearchPageProps {
   query: string;
@@ -18,7 +20,7 @@ const SEARCH_ENDPOINTS: Record<SearchFilter, string> = {
 const useSearchPage = ({ query, filter, page }: UseSearchPageProps) => {
   const normalizedQuery = query.trim();
 
-  return useQueryApi<SearchPageResponse>({
+  return useQueryApi<SearchApiResponse, SearchPageResponse>({
     queryKey: ["search-page", normalizedQuery, filter, page],
     url: SEARCH_ENDPOINTS[filter],
     config: {
@@ -30,6 +32,16 @@ const useSearchPage = ({ query, filter, page }: UseSearchPageProps) => {
     },
     options: {
       enabled: normalizedQuery.length >= 2,
+      select: (response) => normalizeSearchResponse(response, filter),
+      placeholderData: (previousData, previousQuery) => {
+        const previousKey = previousQuery?.queryKey;
+
+        const isSameQuery = previousKey?.[1] === normalizedQuery;
+        const isCompatibleFilter =
+          previousKey?.[2] === filter || previousKey?.[2] === "all";
+
+        return isSameQuery && isCompatibleFilter ? previousData : undefined;
+      },
     },
   });
 };

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SearchInput from "./components/search-input";
 import SearchFilters from "./components/search-filter";
 import SearchResults from "./components/search-results";
@@ -12,46 +12,90 @@ import useSearchPage from "./hooks/useSearchPage";
 import { SearchFilter } from "./models";
 
 import styles from "./styles.module.scss";
+import useDebounce from "@/utils/services/useDecounce/useDebounce";
 
 const MIN_SEARCH_LENGTH = 2;
 const SEARCH_DEBOUNCE = 500;
 
+const FILTERS: SearchFilter[] = ["all", "movie", "tv", "person"];
+
+const parseFilter = (value: string | null): SearchFilter =>
+  FILTERS.includes(value as SearchFilter) ? (value as SearchFilter) : "all";
+
+const parsePage = (value: string | null): number => {
+  const page = Number(value);
+
+  return Number.isInteger(page) && page >= 1 ? page : 1;
+};
+
 const SearchPageModule = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  const [activeFilter, setActiveFilter] = useState<SearchFilter>("all");
+  const urlQuery = searchParams.get("query") ?? "";
+  const activeFilter = parseFilter(searchParams.get("type"));
+  const urlPage = parsePage(searchParams.get("page"));
 
-  const [page, setPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState(urlQuery);
+
+  // The last query value this component wrote to (or read from) the URL.
+  // Used to tell our own URL updates apart from external ones (back/forward, header search).
+  const lastWrittenQuery = useRef(urlQuery);
+
+  const debouncedQuery = useDebounce(searchTerm.trim(), SEARCH_DEBOUNCE);
+
+  // While the typed query hasn't reached the URL yet, ignore the old page number
+  const isQueryInUrl = debouncedQuery === urlQuery.trim();
+  const page = isQueryInUrl ? urlPage : 1;
+
+  const buildUrl = (updates: Record<string, string | null>) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value === null || value === "") {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    });
+
+    const queryString = params.toString();
+
+    return queryString ? `${pathname}?${queryString}` : pathname;
+  };
 
   useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      setDebouncedQuery(searchTerm.trim());
-    }, SEARCH_DEBOUNCE);
+    if (urlQuery === lastWrittenQuery.current) return;
 
-    return () => clearTimeout(timeoutId);
-  }, [searchTerm]);
+    lastWrittenQuery.current = urlQuery;
+    setSearchTerm(urlQuery);
+  }, [urlQuery]);
 
   useEffect(() => {
-    setPage(1);
-  }, [debouncedQuery, activeFilter]);
+    if (debouncedQuery === lastWrittenQuery.current.trim()) return;
 
-  const { data, isPending, isError } = useSearchPage({
+    lastWrittenQuery.current = debouncedQuery;
+
+    router.replace(buildUrl({ query: debouncedQuery, page: null }), {
+      scroll: false,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedQuery]);
+
+  const { data, isPending, isError, isPlaceholderData } = useSearchPage({
     query: debouncedQuery,
     filter: activeFilter,
     page,
   });
 
-  const handleSearchChange = (value: string) => {
-    setSearchTerm(value);
-    setPage(1);
-  };
-
   const handleFilterChange = (filter: SearchFilter) => {
     if (filter === activeFilter) return;
 
-    setActiveFilter(filter);
-    setPage(1);
+    router.push(
+      buildUrl({ type: filter === "all" ? null : filter, page: null }),
+      { scroll: false },
+    );
   };
 
   const handlePageChange = (nextPage: number) => {
@@ -59,19 +103,20 @@ const SearchPageModule = () => {
       return;
     }
 
-    setPage(nextPage);
+    router.push(buildUrl({ page: nextPage === 1 ? null : String(nextPage) }));
   };
 
   const hasValidQuery = searchTerm.trim().length >= MIN_SEARCH_LENGTH;
 
   const isWaitingForDebounce = searchTerm.trim() !== debouncedQuery;
 
+  // Skeleton only when there is nothing to show yet (first load or a new search term)
   const shouldShowLoading =
     hasValidQuery && (isWaitingForDebounce || isPending);
 
   return (
     <main className={styles.searchPage}>
-      <SearchInput value={searchTerm} onChange={handleSearchChange} />
+      <SearchInput value={searchTerm} onChange={setSearchTerm} />
 
       {!hasValidQuery ? (
         <div className={styles.searchPage__initial}>
@@ -100,13 +145,20 @@ const SearchPageModule = () => {
             totalResults={data?.total_results ?? 0}
           />
 
-          <SearchResults results={data?.results ?? []} filter={activeFilter} />
+          <div
+            className={`${styles.searchPage__content} ${
+              isPlaceholderData ? styles["searchPage__content--loading"] : ""
+            }`}
+            aria-busy={isPlaceholderData}
+          >
+            <SearchResults results={data?.results ?? []} />
 
-          <SearchPagination
-            currentPage={page}
-            totalPages={data?.total_pages ?? 0}
-            onPageChange={handlePageChange}
-          />
+            <SearchPagination
+              currentPage={page}
+              totalPages={data?.total_pages ?? 0}
+              onPageChange={handlePageChange}
+            />
+          </div>
         </>
       )}
     </main>

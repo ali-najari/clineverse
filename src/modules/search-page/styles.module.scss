@@ -3,7 +3,7 @@
 
 .searchPage {
   min-height: 100%;
-  padding: 30px 5px 50px;
+  padding: 30px 10px 50px;
 
   &__initial {
     display: flex;
@@ -46,6 +46,15 @@
         color: $primary-light;
         font-weight: 600;
       }
+    }
+  }
+
+  &__content {
+    transition: opacity 0.2s ease;
+
+    &--loading {
+      opacity: 0.5;
+      pointer-events: none;
     }
   }
 
@@ -97,5 +106,11 @@
         font-size: 13px;
       }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchPage__content {
+    transition: none;
   }
 }

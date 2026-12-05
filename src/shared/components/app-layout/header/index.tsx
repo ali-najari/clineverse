@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import GlobalSearch from "../../global-search";
 import styles from "./styles.module.scss";
-import { FiBell, FiMenu } from "react-icons/fi";
+import { FiBell, FiMenu, FiSearch } from "react-icons/fi";
 interface HeaderProps {
   onMenuClick: () => void;
 }
@@ -27,6 +28,14 @@ const Header = ({ onMenuClick }: HeaderProps) => {
       <GlobalSearch />
 
       <div className={styles.header__right}>
+        <Link
+          href="/search"
+          className={styles.header__searchLink}
+          aria-label="Search"
+        >
+          <FiSearch />
+        </Link>
+
         <button className={styles.header__icon}>
           <FiBell />
         </button>
