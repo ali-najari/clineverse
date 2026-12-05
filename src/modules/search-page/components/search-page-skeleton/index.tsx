@@ -4,7 +4,6 @@ import styles from "./styles.module.scss";
 const SearchPageSkeleton = () => {
   return (
     <div className={styles.skeleton}>
-
       <div className={styles.skeleton__header}>
         <Skeleton width={190} height={28} />
         <Skeleton width={240} height={16} />
@@ -20,18 +19,20 @@ const SearchPageSkeleton = () => {
         {Array.from({ length: 20 }).map((_, index) => (
           <div className={styles.skeleton__card} key={index}>
             <div className={styles.skeleton__poster}>
-              <Skeleton width="100%" aspectRatio="2 / 3" borderRadius={14} />
+              <Skeleton width="100%" aspectRatio="2 / 3" borderRadius={0} />
 
               <Skeleton
                 className={styles.skeleton__rating}
                 width={48}
                 height={24}
-                borderRadius={8}
+                borderRadius={7}
               />
             </div>
 
-            <Skeleton width="85%" height={16} />
-            <Skeleton width="55%" height={13} />
+            <div className={styles.skeleton__info}>
+              <Skeleton width="85%" height={16} />
+              <Skeleton width="40%" height={13} />
+            </div>
           </div>
         ))}
       </div>

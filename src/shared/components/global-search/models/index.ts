@@ -1,4 +1,4 @@
-export interface SearchBase {
+export interface SearchMultiBase {
   id: number;
   media_type: "movie" | "tv" | "person";
   popularity: number;
@@ -7,7 +7,7 @@ export interface SearchBase {
   vote_average?: number;
 }
 
-export interface MovieSearchResult extends SearchBase {
+export interface MovieMultiResult extends SearchMultiBase {
   media_type: "movie";
   title: string;
   original_title: string;
@@ -15,7 +15,7 @@ export interface MovieSearchResult extends SearchBase {
   overview?: string;
 }
 
-export interface TVSearchResult extends SearchBase {
+export interface TVMultiResult extends SearchMultiBase {
   media_type: "tv";
   name: string;
   original_name: string;
@@ -23,17 +23,17 @@ export interface TVSearchResult extends SearchBase {
   overview?: string;
 }
 
-export interface PersonSearchResult extends SearchBase {
+export interface PersonMultiResult extends SearchMultiBase {
   media_type: "person";
   name: string;
   known_for_department: string;
-  known_for?: Array<MovieSearchResult | TVSearchResult>;
+  known_for?: Array<MovieMultiResult | TVMultiResult>;
 }
 
 export type SearchMultiResult =
-  | MovieSearchResult
-  | TVSearchResult
-  | PersonSearchResult;
+  | MovieMultiResult
+  | TVMultiResult
+  | PersonMultiResult;
 
 export interface SearchMultiResponse {
   page: number;
