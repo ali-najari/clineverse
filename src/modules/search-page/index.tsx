@@ -5,7 +5,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SearchInput from "./components/search-input";
 import SearchFilters from "./components/search-filter";
 import SearchResults from "./components/search-results";
-import SearchPagination from "./components/search-pagination";
 import SearchPageSkeleton from "./components/search-page-skeleton";
 
 import useSearchPage from "./hooks/useSearchPage";
@@ -13,6 +12,7 @@ import { SearchFilter } from "./models";
 
 import styles from "./styles.module.scss";
 import useDebounce from "@/utils/services/useDecounce/useDebounce";
+import Pagination from "@/shared/components/pagination";
 
 const MIN_SEARCH_LENGTH = 2;
 const SEARCH_DEBOUNCE = 500;
@@ -153,10 +153,11 @@ const SearchPageModule = () => {
           >
             <SearchResults results={data?.results ?? []} />
 
-            <SearchPagination
+            <Pagination
               currentPage={page}
               totalPages={data?.total_pages ?? 0}
               onPageChange={handlePageChange}
+              ariaLabel="Search results pagination"
             />
           </div>
         </>

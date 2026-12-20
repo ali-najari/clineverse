@@ -1,0 +1,75 @@
+@use "../../shared/sass/colors" as *;
+
+.categoryMediaPage {
+  padding: 40px 10px 60px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__eyebrow {
+    color: $secondary-light;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    color: $gray-300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+  }
+
+  &__description {
+    color: $gray-400;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  &__count {
+    color: $gray-300;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+
+  &__result {
+    color: $gray-400;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .categoryMediaPage {
+    padding-top: 30px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 28px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

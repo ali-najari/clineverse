@@ -1,7 +1,7 @@
-@use "../../../../shared/sass/colors" as *;
-@use "../../../../shared/sass/variables" as *;
+@use "../../../sass/colors" as *;
+@use "../../../sass/variables" as *;
 
-.movieCard {
+.card {
   display: flex;
   flex-direction: column;
   width: 100%;

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+
 import styles from "./styles.module.scss";
 
 interface MediaCardProps {
@@ -12,20 +13,13 @@ interface MediaCardProps {
   date?: string;
 }
 
-const MediaCard = ({
-  href,
-  poster,
-  title,
-  rate,
-  date,
-}: MediaCardProps) => {
-  const hasRating =
-    Number.isFinite(rate) && rate > 0;
+const MediaCard = ({ href, poster, title, rate, date }: MediaCardProps) => {
+  const hasRating = Number.isFinite(rate) && rate > 0;
 
   return (
     <Link
       href={href}
-      className={styles.movieCard}
+      className={styles.card}
       aria-label={`View details for ${title}`}
     >
       <div className={styles.posterWrapper}>
@@ -58,11 +52,7 @@ const MediaCard = ({
       <div className={styles.cardInfo}>
         <h3 className={styles.cardTitle}>{title}</h3>
 
-        {date && (
-          <span className={styles.releaseDate}>
-            {date.slice(0, 4)}
-          </span>
-        )}
+        {date && <span className={styles.releaseDate}>{date.slice(0, 4)}</span>}
       </div>
     </Link>
   );

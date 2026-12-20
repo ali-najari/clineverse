@@ -1,28 +1,27 @@
-
 "use client";
 
 import { useState } from "react";
 import { FiTrendingUp, FiArrowRight } from "react-icons/fi";
 import Link from "next/link";
 
-import CategoryCards from "@/shared/components/category-cards";
-import MovieCards from "@/modules/media-page/components/media-cards";
+import CategoryCards from "@/shared/components/cards/category-cards";
+import MediaCard from "@/shared/components/cards/media-cards";
+import MediaGrid from "@/shared/components/media-grid";
+import MediaGridSkeleton from "@/shared/components/media-grid/media-grid-skeleton";
 
 import { getImageUrl } from "@/utils/helpers/poster-path";
 
 import useGetTrendingMedia from "./hooks";
 import { Categories } from "./constants";
 
-import {
-  TrendingMediaResult,
-  TrendingTimeWindow,
-} from "./models";
+import { TrendingMediaResult, TrendingTimeWindow } from "./models";
 
 import styles from "./styles.module.scss";
 
+const SNAPSHOT_COUNT = 6;
+
 const TrendingPageModule = () => {
-  const [timeWindow, setTimeWindow] =
-    useState<TrendingTimeWindow>("week");
+  const [timeWindow, setTimeWindow] = useState<TrendingTimeWindow>("week");
 
   const trendingMovies = useGetTrendingMedia({
     mediaType: "movie",
@@ -37,12 +36,9 @@ const TrendingPageModule = () => {
   const movieResults = trendingMovies.data?.results ?? [];
   const tvResults = trendingTV.data?.results ?? [];
 
-  const snapshot: TrendingMediaResult[] = [
-    ...movieResults,
-    ...tvResults,
-  ]
+  const snapshot: TrendingMediaResult[] = [...movieResults, ...tvResults]
     .sort((a, b) => b.popularity - a.popularity)
-    .slice(0, 6);
+    .slice(0, SNAPSHOT_COUNT);
 
   const getTitle = (media: TrendingMediaResult) => {
     return "title" in media ? media.title : media.name;
@@ -69,10 +65,7 @@ const TrendingPageModule = () => {
             Trending <span>Now.</span>
           </h1>
 
-          <p>
-            Explore the movies and TV shows capturing
-            everyone`s attention.
-          </p>
+          <p>Explore the movies and TV shows capturing everyone`s attention.</p>
         </div>
 
         <div className={styles.timeFilter}>
@@ -81,9 +74,7 @@ const TrendingPageModule = () => {
           <div className={styles.filterOptions}>
             <button
               type="button"
-              className={
-                timeWindow === "day" ? styles.active : ""
-              }
+              className={timeWindow === "day" ? styles.active : ""}
               onClick={() => setTimeWindow("day")}
             >
               Today
@@ -91,9 +82,7 @@ const TrendingPageModule = () => {
 
             <button
               type="button"
-              className={
-                timeWindow === "week" ? styles.active : ""
-              }
+              className={timeWindow === "week" ? styles.active : ""}
               onClick={() => setTimeWindow("week")}
             >
               This Week
@@ -107,16 +96,12 @@ const TrendingPageModule = () => {
       <section className={styles.categoriesSection}>
         <div className={styles.sectionHeading}>
           <div>
-            <span className={styles.sectionEyebrow}>
-              EXPLORE COLLECTIONS
-            </span>
+            <span className={styles.sectionEyebrow}>EXPLORE COLLECTIONS</span>
 
             <h2>Choose Your World</h2>
           </div>
 
-          <span className={styles.sectionDescription}>
-            Movies or TV Shows?
-          </span>
+          <span className={styles.sectionDescription}>Movies or TV Shows?</span>
         </div>
 
         <div className={styles.categoriesGrid}>
@@ -139,15 +124,11 @@ const TrendingPageModule = () => {
       <section className={styles.snapshotSection}>
         <div className={styles.snapshotHeader}>
           <div>
-            <span className={styles.sectionEyebrow}>
-              THE CURRENT BUZZ
-            </span>
+            <span className={styles.sectionEyebrow}>THE CURRENT BUZZ</span>
 
             <h2>Trending Snapshot</h2>
 
-            <p>
-              A quick look at what`s trending across CineVerse.
-            </p>
+            <p>A quick look at what`s trending across CineVerse.</p>
           </div>
 
           <span className={styles.periodBadge}>
@@ -156,19 +137,18 @@ const TrendingPageModule = () => {
         </div>
 
         {trendingMovies.isLoading || trendingTV.isLoading ? (
-          <div className={styles.snapshotStatus}>
-            Loading trending titles...
-          </div>
+          <MediaGridSkeleton
+            count={SNAPSHOT_COUNT}
+            label="Loading trending titles..."
+          />
         ) : trendingMovies.isError || trendingTV.isError ? (
           <div className={styles.snapshotStatus}>
             Unable to load trending titles.
           </div>
         ) : snapshot.length === 0 ? (
-          <div className={styles.snapshotStatus}>
-            No trending titles found.
-          </div>
+          <div className={styles.snapshotStatus}>No trending titles found.</div>
         ) : (
-          <div className={styles.snapshotGrid}>
+          <MediaGrid>
             {snapshot.map((media, index) => (
               <div
                 key={`${media.media_type}-${media.id}`}
@@ -179,7 +159,7 @@ const TrendingPageModule = () => {
                 </span>
 
                 <div className={styles.snapshotCard}>
-                  <MovieCards
+                  <MediaCard
                     poster={getImageUrl(media.poster_path)}
                     title={getTitle(media)}
                     rate={media.vote_average}
@@ -193,14 +173,12 @@ const TrendingPageModule = () => {
                         : styles.tvTag
                     }
                   >
-                    {media.media_type === "movie"
-                      ? "MOVIE"
-                      : "TV SHOW"}
+                    {media.media_type === "movie" ? "MOVIE" : "TV SHOW"}
                   </span>
                 </div>
               </div>
             ))}
-          </div>
+          </MediaGrid>
         )}
 
         <div className={styles.snapshotFooter}>

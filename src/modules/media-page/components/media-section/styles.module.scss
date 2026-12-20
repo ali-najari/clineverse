@@ -1,4 +1,3 @@
-
 @use "../../../../shared/sass/colors" as *;
 @use "../../../../shared/sass/variables" as *;
 
@@ -184,80 +183,6 @@
 }
 
 // ======================================================
-// Loading Skeleton
-// ======================================================
-
-.loadingWrapper {
-  display: grid;
-
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
-
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.skeletonCard {
-  display: flex;
-  flex-direction: column;
-
-  min-width: 0;
-  overflow: hidden;
-
-  border: 1px solid $border-color;
-  border-radius: 13px;
-
-  background: $surface;
-}
-
-.skeletonPoster {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-
-  background: linear-gradient(
-    110deg,
-    $gray-800 8%,
-    $gray-700 18%,
-    $gray-800 33%
-  );
-
-  background-size: 200% 100%;
-  animation: skeleton 1.5s ease-in-out infinite;
-}
-
-.skeletonInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  min-width: 0;
-  padding: 13px 12px 15px;
-}
-
-.skeletonTitle {
-  width: 85%;
-  height: 14px;
-
-  border-radius: 5px;
-  background: $gray-700;
-}
-
-.skeletonDate {
-  width: 40%;
-  height: 10px;
-
-  border-radius: 5px;
-  background: $gray-800;
-}
-
-@keyframes skeleton {
-  to {
-    background-position-x: -200%;
-  }
-}
-
-// ======================================================
 // View All
 // ======================================================
 
@@ -320,17 +245,6 @@
 }
 
 // ======================================================
-// Desktop
-// ======================================================
-
-@media (max-width: $desktop) {
-  .loadingWrapper {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
-// ======================================================
 // Tablet
 // ======================================================
 
@@ -345,11 +259,6 @@
 
   .headerActions {
     gap: 12px;
-  }
-
-  .loadingWrapper {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
   }
 
   .controlButton {
@@ -413,16 +322,6 @@
     border-radius: 10px;
   }
 
-  .loadingWrapper {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .skeletonInfo {
-    gap: 8px;
-    padding: 10px;
-  }
-
   .viewAllWrapper {
     margin-top: 18px;
   }
@@ -439,10 +338,6 @@
 // ======================================================
 
 @media (prefers-reduced-motion: reduce) {
-  .skeletonPoster {
-    animation: none;
-  }
-
   .viewAllLink,
   .viewAllLink svg,
   .controlButton {

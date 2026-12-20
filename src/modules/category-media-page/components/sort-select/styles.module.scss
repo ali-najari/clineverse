@@ -1,0 +1,49 @@
+@use "../../../../shared/sass/colors" as *;
+
+.sortControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__label {
+    color: $gray-400;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  &__select {
+    min-width: 160px;
+    padding: 11px 36px 11px 13px;
+    border: 1px solid $border-color;
+    border-radius: 9px;
+    outline: none;
+    background: $card-bg;
+    color: $gray-300;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &:focus {
+      border-color: $secondary;
+    }
+
+    option {
+      background: $gray-800;
+      color: $gray-300;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .sortControl {
+    width: 100%;
+    justify-content: space-between;
+
+    &__select {
+      flex: 1;
+      max-width: 220px;
+    }
+  }
+}

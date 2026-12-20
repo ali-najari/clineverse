@@ -1,4 +1,5 @@
-import MediaCard from "@/modules/media-page/components/media-cards";
+import MediaCard from "@/shared/components/cards/media-cards";
+import MediaGrid from "@/shared/components/media-grid";
 import { getImageUrl } from "@/utils/helpers/poster-path";
 
 import PersonCard from "../person-card";
@@ -21,7 +22,7 @@ const SearchResults = ({ results }: SearchResultsProps) => {
   }
 
   return (
-    <div className={styles.results}>
+    <MediaGrid>
       {results.map((result) => {
         if (result.media_type === "person") {
           return <PersonCard key={`person-${result.id}`} person={result} />;
@@ -43,7 +44,7 @@ const SearchResults = ({ results }: SearchResultsProps) => {
           />
         );
       })}
-    </div>
+    </MediaGrid>
   );
 };
 

@@ -11,6 +11,7 @@ import {
   FiBookmark,
   FiClock,
   FiSettings,
+  FiList,
 } from "react-icons/fi";
 
 import styles from "./styles.module.scss";
@@ -42,18 +43,24 @@ const menu = [
   },
   {
     id: 5,
+    title: "Category",
+    href: "/category",
+    icon: FiList,
+  },
+  {
+    id: 6,
     title: "Watchlist",
     href: "/watchlist",
     icon: FiBookmark,
   },
   {
-    id: 6,
+    id: 7,
     title: "History",
     href: "/history",
     icon: FiClock,
   },
   {
-    id: 7,
+    id: 8,
     title: "Settings",
     href: "/settings",
     icon: FiSettings,

@@ -1,4 +1,3 @@
-
 @use "../../shared/sass/colors" as *;
 @use "../../shared/sass/variables" as *;
 
@@ -89,15 +88,6 @@
   font-size: 12px;
 }
 
-.movieList {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(190px, 1fr)
-  );
-  gap: 20px;
-}
-
 .statusMessage {
   padding: 50px 20px;
   border: 1px solid $border-color;
@@ -120,13 +110,6 @@
   .filterWrapper {
     align-items: flex-start;
   }
-
-  .movieList {
-    grid-template-columns: repeat(
-      auto-fill,
-      minmax(145px, 1fr)
-    );
-  }
 }
 
 @media (max-width: $mobile) {
@@ -137,10 +120,5 @@
 
   .pageIntro {
     padding: 22px;
-  }
-
-  .movieList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
 }

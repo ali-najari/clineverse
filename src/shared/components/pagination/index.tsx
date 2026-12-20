@@ -1,17 +1,19 @@
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import styles from "./styles.module.scss";
 
-interface SearchPaginationProps {
+interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  ariaLabel?: string;
 }
 
-const SearchPagination = ({
+const Pagination = ({
   currentPage,
   totalPages,
   onPageChange,
-}: SearchPaginationProps) => {
+  ariaLabel = "Pagination",
+}: PaginationProps) => {
   if (totalPages <= 1) return null;
 
   const startPage = Math.max(1, currentPage - 2);
@@ -26,7 +28,7 @@ const SearchPagination = ({
   const lastVisible = visiblePages[visiblePages.length - 1];
 
   return (
-    <nav className={styles.pagination} aria-label="Search results pagination">
+    <nav className={styles.pagination} aria-label={ariaLabel}>
       <button
         type="button"
         className={styles.pagination__arrow}
@@ -107,4 +109,4 @@ const SearchPagination = ({
   );
 };
 
-export default SearchPagination;
+export default Pagination;

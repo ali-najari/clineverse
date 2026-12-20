@@ -1,4 +1,4 @@
-
+import { CSSProperties } from "react";
 import Link from "next/link";
 import { IconType } from "react-icons";
 
@@ -13,6 +13,7 @@ interface CategoryCardsProps {
   description?: string;
   eyebrow?: string;
   accent?: CategoryCardAccent;
+  accentColor?: string;
   className?: string;
 }
 
@@ -23,25 +24,25 @@ const CategoryCards = ({
   description,
   eyebrow,
   accent = "primary",
+  accentColor,
   className,
 }: CategoryCardsProps) => {
+  const style = accentColor
+    ? ({ "--genre-color": accentColor } as CSSProperties)
+    : undefined;
+
+  const classNames = [styles.mainWrapper, styles[accent], className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <Link
-      href={link}
-      className={`${styles.mainWrapper} ${styles[accent]} ${
-        className ?? ""
-      }`}
-    >
+    <Link href={link} className={classNames} style={style}>
       <div className={styles.cardContent}>
-        {eyebrow && (
-          <span className={styles.eyebrow}>{eyebrow}</span>
-        )}
+        {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
 
         <h2 className={styles.title}>{title}</h2>
 
-        {description && (
-          <p className={styles.description}>{description}</p>
-        )}
+        {description && <p className={styles.description}>{description}</p>}
 
         <span className={styles.explore}>
           Explore Collection
