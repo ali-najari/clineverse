@@ -4,7 +4,9 @@ import { useState } from "react";
 import { FiTrendingUp } from "react-icons/fi";
 
 import { Dropdown } from "@/shared/components/drop-down";
-import MovieCards from "@/modules/media-page/components/media-cards";
+import MediaCard from "@/shared/components/cards/media-cards";
+import MediaGrid from "@/shared/components/media-grid";
+import MediaGridSkeleton from "@/shared/components/media-grid/media-grid-skeleton";
 import { getImageUrl } from "@/utils/helpers/poster-path";
 
 import useGetTrendingMedia from "../trending-page/hooks";
@@ -46,7 +48,6 @@ const TrendingMediaPageModule = ({
         <div className={styles.introContent}>
           <span className={styles.eyebrow}>
             <FiTrendingUp />
-            {/* WHAT'S POPULAR */}
           </span>
 
           <h1>
@@ -90,9 +91,7 @@ const TrendingMediaPageModule = ({
           )}
         </div>
 
-        {isLoading && (
-          <div className={styles.statusMessage}>Loading trending titles...</div>
-        )}
+        {isLoading && <MediaGridSkeleton label="Loading trending titles..." />}
 
         {isError && (
           <div className={styles.statusMessage}>
@@ -104,10 +103,10 @@ const TrendingMediaPageModule = ({
           <div className={styles.statusMessage}>No trending titles found.</div>
         )}
 
-        {!isLoading && !isError && data?.results && (
-          <div className={styles.movieList}>
+        {!isLoading && !isError && data && data.results.length > 0 && (
+          <MediaGrid>
             {data.results.map((media) => (
-              <MovieCards
+              <MediaCard
                 key={media.id}
                 poster={getImageUrl(media.poster_path)}
                 title={getMediaTitle(media)}
@@ -115,7 +114,7 @@ const TrendingMediaPageModule = ({
                 href={getMediaHref(media.id)}
               />
             ))}
-          </div>
+          </MediaGrid>
         )}
       </section>
     </main>

@@ -1,0 +1,40 @@
+@use "../../sass/variables" as *;
+
+.grid {
+  display: grid;
+  gap: 28px 18px;
+  transition: opacity 0.2s ease;
+}
+
+.columns6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.columns5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: $desktop) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: $tablet) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+}

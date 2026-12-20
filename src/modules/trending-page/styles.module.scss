@@ -199,12 +199,6 @@
   letter-spacing: 1px;
 }
 
-.snapshotGrid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 15px;
-}
-
 .snapshotItem {
   display: flex;
   flex-direction: column;
@@ -298,13 +292,6 @@
 // Responsive
 // ======================================================
 
-
-@media (max-width: $desktop) {
-  .snapshotGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: $tablet) {
   .mainWrapper {
     padding: 22px;
@@ -318,10 +305,6 @@
 
   .categoriesGrid {
     gap: 14px;
-  }
-
-  .snapshotGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -351,11 +334,6 @@
 
   .sectionDescription {
     display: none;
-  }
-
-  .snapshotGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 12px;
   }
 
   .snapshotHeader {

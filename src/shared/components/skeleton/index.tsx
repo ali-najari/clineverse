@@ -10,7 +10,11 @@ interface SkeletonProps {
   className?: string;
   animated?: boolean;
   aspectRatio?: string;
+  decorative?: boolean;
 }
+
+const toCssSize = (value?: string | number): string | undefined =>
+  typeof value === "number" ? `${value}px` : value;
 
 const Skeleton: React.FC<SkeletonProps> = ({
   children,
@@ -21,22 +25,32 @@ const Skeleton: React.FC<SkeletonProps> = ({
   className = "",
   animated = true,
   aspectRatio,
+  decorative = false,
 }) => {
-  const style = useMemo(() => ({
-    width: typeof width === "number" ? `${width}px` : width,
-    height: typeof height === "number" ? `${height}px` : height,
-    minWidth: minWidth ? (typeof minWidth === "number" ? `${minWidth}px` : minWidth) : undefined,
-    borderRadius: typeof borderRadius === "number" ? `${borderRadius}px` : borderRadius,
-    aspectRatio: aspectRatio ? String(aspectRatio) : undefined,
-  }), [width, height, minWidth, borderRadius, aspectRatio]);
+  const style = useMemo(
+    () => ({
+      width: toCssSize(width),
+      height: toCssSize(height),
+      minWidth: toCssSize(minWidth),
+      borderRadius: toCssSize(borderRadius),
+      aspectRatio: aspectRatio ? String(aspectRatio) : undefined,
+    }),
+    [width, height, minWidth, borderRadius, aspectRatio],
+  );
+
+  const accessibilityProps = decorative
+    ? { "aria-hidden": true }
+    : {
+        role: "status",
+        "aria-label": "Loading content",
+        "aria-busy": true,
+      };
 
   return (
     <div
       className={`${styles.skeleton} ${animated ? styles.animated : ""} ${className}`}
       style={style}
-      role="status"
-      aria-label="Loading content"
-      aria-busy="true"
+      {...accessibilityProps}
     >
       {children}
     </div>

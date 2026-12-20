@@ -1,8 +1,10 @@
-
-@use "../../sass/colors" as *;
-@use "../../sass/variables" as *;
+@use "../../../sass/colors" as *;
+@use "../../../sass/variables" as *;
 
 .mainWrapper {
+  --card-accent: #{$primary};
+  --card-icon-color: var(--genre-color, var(--card-accent));
+
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -14,11 +16,7 @@
   border: 1px solid $border-color;
   border-radius: 20px;
 
-  background: linear-gradient(
-    135deg,
-    $gray-800 0%,
-    $gray-900 100%
-  );
+  background: linear-gradient(135deg, $gray-800 0%, $gray-900 100%);
 
   text-decoration: none;
   isolation: isolate;
@@ -98,14 +96,35 @@
 
   width: 130px;
   height: 130px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--card-icon-color) 22%, transparent) 0%,
+      transparent 70%
+    );
+
+    filter: blur(12px);
+    opacity: 0.9;
+  }
 }
 
 .icon {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  color: $primary;
-  opacity: 0.75;
-
+  color: var(--card-icon-color);
+  opacity: 0.9;
   transition: transform 0.3s ease;
 }
 
@@ -123,6 +142,8 @@
 }
 
 .secondary {
+  --card-accent: #{$secondary};
+
   &:hover {
     border-color: $secondary;
   }
@@ -130,10 +151,6 @@
   .eyebrow,
   .explore {
     color: $secondary-light;
-  }
-
-  .icon {
-    color: $secondary;
   }
 }
 

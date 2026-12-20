@@ -1,0 +1,41 @@
+@use "../../../../shared/sass/colors" as *;
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 14px;
+  padding: 30px 16px;
+  text-align: center;
+
+  &__title {
+    color: $gray-300;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  &__description {
+    max-width: 420px;
+    color: $gray-400;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  &__button {
+    margin-top: 8px;
+    padding: 11px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: $primary-gradient;
+    color: $black;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}

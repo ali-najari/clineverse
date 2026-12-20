@@ -44,4 +44,12 @@ export const API_ROUTES = {
   get_search_movie: `${Base_URL}/search/movie`,
   get_search_tv: `${Base_URL}/search/tv`,
   get_search_person: `${Base_URL}/search/person`,
+
+  // Genres
+  get_movie_genres: `${Base_URL}/genre/movie/list`,
+  get_tv_genres: `${Base_URL}/genre/tv/list`,
+
+  // Discover by Genre
+  get_discover_movies: `${Base_URL}/discover/movie`,
+  get_discover_tv_shows: `${Base_URL}/discover/tv`,
 };
