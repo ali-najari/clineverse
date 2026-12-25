@@ -2,17 +2,31 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
 import SearchInput from "./components/search-input";
 import SearchFilters from "./components/search-filter";
 import SearchResults from "./components/search-results";
 import SearchPageSkeleton from "./components/search-page-skeleton";
 
 import useSearchPage from "./hooks/useSearchPage";
+import useDebounce from "@/utils/services/useDecounce/useDebounce";
+import Pagination from "@/shared/components/pagination";
+
+import CategoryCards from "@/shared/components/cards/category-cards";
+import CategoryTypeSwitch from "@/modules/category-page/components/type-switch";
+import CategoryPageSkeleton from "@/modules/category-page/components/category-page-skeleton";
+
+import useGenres from "@/modules/category-page/hooks/useGenres";
+import {
+  DEFAULT_MEDIA_TYPE,
+  MEDIA_GENRE_EYEBROW,
+  getGenreConfig,
+} from "@/modules/category-page/constants";
+
+import { Genre, MediaType } from "@/modules/category-page/models";
 import { SearchFilter } from "./models";
 
 import styles from "./styles.module.scss";
-import useDebounce from "@/utils/services/useDecounce/useDebounce";
-import Pagination from "@/shared/components/pagination";
 
 const MIN_SEARCH_LENGTH = 2;
 const SEARCH_DEBOUNCE = 500;
@@ -38,14 +52,12 @@ const SearchPageModule = () => {
   const urlPage = parsePage(searchParams.get("page"));
 
   const [searchTerm, setSearchTerm] = useState(urlQuery);
+  const [mediaType, setMediaType] = useState<MediaType>(DEFAULT_MEDIA_TYPE);
 
-  // The last query value this component wrote to (or read from) the URL.
-  // Used to tell our own URL updates apart from external ones (back/forward, header search).
   const lastWrittenQuery = useRef(urlQuery);
 
   const debouncedQuery = useDebounce(searchTerm.trim(), SEARCH_DEBOUNCE);
 
-  // While the typed query hasn't reached the URL yet, ignore the old page number
   const isQueryInUrl = debouncedQuery === urlQuery.trim();
   const page = isQueryInUrl ? urlPage : 1;
 
@@ -89,6 +101,14 @@ const SearchPageModule = () => {
     page,
   });
 
+  const {
+    data: genresData,
+    isPending: isGenresPending,
+    isError: isGenresError,
+  } = useGenres(mediaType);
+
+  const genres = genresData?.genres ?? [];
+
   const handleFilterChange = (filter: SearchFilter) => {
     if (filter === activeFilter) return;
 
@@ -106,11 +126,11 @@ const SearchPageModule = () => {
     router.push(buildUrl({ page: nextPage === 1 ? null : String(nextPage) }));
   };
 
-  const hasValidQuery = searchTerm.trim().length >= MIN_SEARCH_LENGTH;
+  const getGenreLink = (genre: Genre) => `/category/${mediaType}/${genre.id}`;
 
+  const hasValidQuery = searchTerm.trim().length >= MIN_SEARCH_LENGTH;
   const isWaitingForDebounce = searchTerm.trim() !== debouncedQuery;
 
-  // Skeleton only when there is nothing to show yet (first load or a new search term)
   const shouldShowLoading =
     hasValidQuery && (isWaitingForDebounce || isPending);
 
@@ -119,10 +139,50 @@ const SearchPageModule = () => {
       <SearchInput value={searchTerm} onChange={setSearchTerm} />
 
       {!hasValidQuery ? (
-        <div className={styles.searchPage__initial}>
-          <h1>Discover Something New</h1>
-          <p>Search for your favorite movies, TV shows, and people.</p>
-        </div>
+        <section className={styles.searchPage__categories}>
+          <div className={styles.searchPage__categoriesHeader}>
+            <div className={styles.searchPage__heading}>
+              <span className={styles.searchPage__eyebrow}>
+                EXPLORE CONTENT
+              </span>
+
+              <h1>Browse Categories</h1>
+
+              <p>Discover movies and TV shows by your favorite genres.</p>
+            </div>
+
+            <CategoryTypeSwitch value={mediaType} onChange={setMediaType} />
+          </div>
+
+          {isGenresPending && <CategoryPageSkeleton />}
+
+          {isGenresError && (
+            <div className={styles.searchPage__message}>
+              <h2>Something went wrong</h2>
+              <p>Failed to load genres. Please try again.</p>
+            </div>
+          )}
+
+          {!isGenresPending && !isGenresError && (
+            <div className={styles.searchPage__categoryGrid}>
+              {genres.map((genre) => {
+                const { icon, color } = getGenreConfig(genre.id);
+
+                return (
+                  <CategoryCards
+                    key={genre.id}
+                    title={genre.name}
+                    link={getGenreLink(genre)}
+                    icon={icon}
+                    eyebrow={MEDIA_GENRE_EYEBROW[mediaType]}
+                    accent={mediaType === "movies" ? "primary" : "secondary"}
+                    accentColor={color}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </section>
       ) : shouldShowLoading ? (
         <SearchPageSkeleton />
       ) : isError ? (

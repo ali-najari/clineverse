@@ -1,0 +1,161 @@
+@use "../../shared/sass/colors" as *;
+@use "../../shared/sass/variables" as *;
+
+.mainWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  padding: 30px;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  min-height: 180px;
+  padding: 30px 35px;
+
+  border: 1px solid $border-color;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    120deg,
+    $gray-800 0%,
+    $gray-900 75%,
+    $video-player-bg 100%
+  );
+}
+
+.introContent {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  h1 {
+    color: $white;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    span {
+      color: $primary;
+    }
+  }
+
+  p {
+    color: $gray-400;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: $primary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+
+  svg {
+    font-size: 15px;
+  }
+}
+
+.categoriesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sectionHeading,
+.snapshotHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+
+  h2 {
+    margin-top: 8px;
+    color: $white;
+    font-size: clamp(21px, 2.5vw, 27px);
+    font-weight: 700;
+  }
+}
+
+.sectionEyebrow {
+  color: $primary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.sectionDescription {
+  color: $gray-500;
+  font-size: 12px;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.snapshotSection {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.snapshotHeader {
+  p {
+    margin-top: 8px;
+    color: $gray-400;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: $tablet) {
+  .mainWrapper {
+    padding: 22px;
+    gap: 30px;
+  }
+
+  .categoriesGrid {
+    gap: 14px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .mainWrapper {
+    padding: 14px;
+    gap: 27px;
+  }
+
+  .intro {
+    min-height: auto;
+    padding: 24px 20px;
+  }
+
+  .introContent {
+    h1 {
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .categoriesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectionDescription {
+    display: none;
+  }
+}

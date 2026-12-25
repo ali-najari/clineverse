@@ -1,12 +1,12 @@
-import PopularMoviesModules from "@/modules/popular-movies-page";
+import PopularPageModule from "@/modules/popular-page";
 import AppLayout from "@/shared/components/app-layout";
 
-const PopularMoviePage = () => {
+const PopularPage = () => {
   return (
     <AppLayout>
-      <PopularMoviesModules />
+      <PopularPageModule />
     </AppLayout>
   );
 };
 
-export default PopularMoviePage;
+export default PopularPage;
