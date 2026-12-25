@@ -2,9 +2,11 @@
 
 ### A Movie & TV Discovery Platform
 
-ClineVerse is a modern movie and TV discovery platform built with Next.js, React, and TypeScript. It allows users to explore movies and TV shows, discover trending and popular content, search for titles and people, and browse detailed information about movies, TV shows, and industry professionals.
+ClineVerse is a modern movie and TV discovery platform built with Next.js, React, and TypeScript.
 
-The project focuses on modular architecture, reusable components, type-safe development, and responsive user experiences.
+The application allows users to discover movies and TV shows, explore trending and popular content, browse media by genre, search for titles and people, and view detailed information about movies, TV shows, and industry professionals.
+
+ClineVerse focuses on feature-based architecture, reusable components, type-safe development, efficient server-state management, and responsive user experiences.
 
 ---
 
@@ -30,16 +32,40 @@ The project focuses on modular architecture, reusable components, type-safe deve
 
 ![ClineVerse Person Page](screenshots/PersonPageScreenshot.png)
 
+### Categories Page
+
+![ClineVerse Categories Page](screenshots/CategoriesPageScreenshot.png)
+
+### Category Media Page
+
+![ClineVerse Category Media Page](screenshots/CategoryMediaPageScreenshot.png)
+
+### Popular Page
+
+![ClineVerse Popular Page](screenshots/PopularPageScreenshot.png)
+
+### Search Page
+
+![ClineVerse Search Page](screenshots/SearchPageScreenshot.png)
+
+### Search Results Page
+
+![ClineVerse Search Results](screenshots/SearchResultsScreenshot.png)
+
 ---
 
 ## Features
 
 ### Discovery
 
-- **Movie Discovery:** Browse popular and upcoming movies.
-- **TV Show Discovery:** Explore popular TV shows and series.
+- **Movie Discovery:** Browse movies and explore available movie collections.
+- **TV Show Discovery:** Explore TV shows and discover different series.
 - **Trending Content:** Discover daily and weekly trending movies and TV shows.
-- **Category-Based Browsing:** Explore movies and TV shows through dedicated media pages.
+- **Popular Movies & TV Shows:** Explore popular content through dedicated overview and media pages.
+- **Genre-Based Browsing:** Discover movies and TV shows through dedicated genre categories.
+- **Category Switching:** Switch between movie and TV show genres.
+- **Category Previews:** Explore available genres directly from the initial Search page.
+- **Pagination:** Navigate through multiple pages of popular and category-based media.
 
 ### Search
 
@@ -49,6 +75,8 @@ The project focuses on modular architecture, reusable components, type-safe deve
 - **Search Highlighting:** Highlight matching text in search suggestions.
 - **Search Results Page:** Browse search results in a dedicated page.
 - **Search Filters:** Filter results by all categories, movies, TV shows, or people.
+- **Genre Discovery:** Browse movie and TV show categories before entering a search query.
+- **Debounced Search:** Reduce unnecessary API requests while users type.
 - **Pagination:** Navigate through multiple pages of search results.
 
 ### Media & People
@@ -56,15 +84,18 @@ The project focuses on modular architecture, reusable components, type-safe deve
 - **Media Details:** View detailed information about movies and TV shows.
 - **Person Details:** Explore information about actors, directors, and other industry professionals.
 - **Cast & Crew:** Browse cast and crew information for movies and TV shows.
+- **Media Navigation:** Navigate between related media and individual person pages.
 
 ### User Experience & Architecture
 
 - **Responsive Design:** Optimized layouts for desktop, tablet, and mobile devices.
-- **Reusable Components:** Modular UI components designed for reuse and maintainability.
-- **Loading States:** Skeleton loading components for a smoother browsing experience.
+- **Reusable Components:** Shared UI components designed for consistency and maintainability.
+- **Loading States:** Skeleton components for improved loading experiences.
 - **Type Safety:** TypeScript models and interfaces for API responses and application data.
-- **Search Optimization:** Debounced search input and query-based data fetching.
-- **Request Management:** Query-based caching and request cancellation through TanStack Query and Axios.
+- **Feature-Based Architecture:** Organize application functionality into independent feature modules.
+- **Server-State Management:** Use TanStack Query for asynchronous data, caching, and request lifecycle management.
+- **Request Management:** Use Axios and TanStack Query to handle API communication and request cancellation.
+- **URL Synchronization:** Keep search filters and pagination state synchronized with URL query parameters.
 
 ---
 
@@ -76,6 +107,8 @@ The project focuses on modular architecture, reusable components, type-safe deve
 | React 19       | Building user interfaces                             |
 | TypeScript     | Static typing and type safety                        |
 | Sass / SCSS    | Component-level styling and CSS architecture         |
+| Redux Toolkit  | Client-side state management                         |
+| React Redux    | Connecting React components to the Redux store       |
 | TanStack Query | Server-state management, caching, and data fetching  |
 | Axios          | HTTP requests and API communication                  |
 | TMDB API       | Movie, TV show, and person data                      |
@@ -85,61 +118,88 @@ The project focuses on modular architecture, reusable components, type-safe deve
 
 ## Project Architecture
 
-The project follows a feature-based modular structure to keep application features organized and maintainable.
+ClineVerse follows a feature-based modular architecture. Application pages are organized into independent modules, while reusable components and shared utilities are maintained in dedicated directories.
+
+### Directory Structure
 
 ```text
 src/
-├── app/                         # Next.js App Router
-│   ├── page.tsx                 # Home page
+├── app/                              # Next.js App Router
+│   ├── page.tsx                      # Home page
 │   ├── media/
 │   │   └── [type]/
-│   │       ├── page.tsx         # Movies / TV shows
+│   │       ├── page.tsx              # Movies / TV shows
 │   │       └── [id]/
-│   │           └── page.tsx     # Media details
+│   │           └── page.tsx          # Media details
 │   ├── person/
 │   │   └── [id]/
-│   │       └── page.tsx         # Person details
+│   │       └── page.tsx              # Person details
+│   ├── category/
+│   │   ├── page.tsx                  # Genre overview
+│   │   └── [type]/
+│   │       └── [genreId]/
+│   │           └── page.tsx          # Media by genre
 │   ├── popular/
-│   │   └── page.tsx             # Popular media
+│   │   ├── page.tsx                  # Popular overview
+│   │   └── [type]/
+│   │       └── page.tsx              # Popular by media type
 │   ├── search/
-│   │   └── page.tsx             # Search results
+│   │   └── page.tsx                  # Search page
 │   └── trending/
-│       ├── page.tsx             # Trending overview
+│       ├── page.tsx                  # Trending overview
 │       └── [type]/
-│           └── page.tsx         # Trending by media type
+│           └── page.tsx              # Trending by media type
 │
-├── modules/                     # Feature-based page modules
+├── modules/                          # Feature-based page modules
+│   ├── category-media-page/
+│   ├── category-page/
 │   ├── home-page/
-│   ├── media-page/
 │   ├── media-details-page/
+│   ├── media-page/
 │   ├── person-page/
-│   ├── popular-movies-page/
+│   ├── popular-media-page/
+│   ├── popular-page/
 │   ├── search-page/
-│   ├── trending-page/
-│   └── trending-media-page/
+│   ├── trending-media-page/
+│   └── trending-page/
 │
-├── shared/                      # Shared application resources
-│   ├── api/                     # API configuration and endpoints
-│   ├── components/              # Reusable UI components
-│   ├── routes/                  # Shared route utilities
-│   └── sass/                    # Global styles and design tokens
+├── shared/                           # Shared application resources
+│   ├── api/                          # API configuration and endpoints
+│   ├── components/                   # Reusable UI components
+│   │   ├── app-layout/
+│   │   ├── cards/
+│   │   ├── carousel/
+│   │   ├── drop-down/
+│   │   ├── global-search/
+│   │   ├── media-grid/
+│   │   ├── pagination/
+│   │   └── skeleton/
+│   ├── constants/
+│   ├── hooks/
+│   ├── models/
+│   └── sass/                         # Shared styles and design tokens
 │
-└── utils/                       # Shared utilities and services
+└── utils/                            # Shared utilities and services
     ├── helpers/
     └── services/
+        ├── axios/
+        ├── useDebounce/
+        └── useQueryApi/
 ```
 
-_Note: The structure above represents the main application areas and route organization. Individual modules may contain their own components, hooks, models, and styles._
+_Note: The directory structure highlights the main application areas. Individual feature modules may contain their own components, hooks, constants, models, and Sass modules._
 
 ### Architecture Principles
 
-- **Feature-Based Organization:** Keep related functionality grouped within dedicated modules.
+- **Feature-Based Organization:** Keep related functionality grouped within dedicated feature modules.
 - **Separation of Concerns:** Separate UI components, API communication, data models, and utility logic.
-- **Reusable Components:** Build shared components to reduce duplication.
-- **Type Safety:** Use TypeScript to define application models and API response types.
+- **Shared UI Architecture:** Maintain reusable components in the shared layer to reduce duplication and ensure consistent interfaces.
+- **Reusable Data Fetching:** Reuse query logic where appropriate while keeping query keys and request parameters specific to each resource.
+- **Type Safety:** Use TypeScript to define application models, component props, and API response types.
 - **Server-State Management:** Use TanStack Query to manage asynchronous data, caching, and request lifecycles.
-- **Centralized API Configuration:** Keep API endpoints and HTTP communication organized.
-- **Responsive Styling:** Use Sass modules and shared design tokens to maintain consistent styling.
+- **Centralized API Configuration:** Organize API endpoints and HTTP communication in shared API and service layers.
+- **Responsive Styling:** Use Sass modules and shared design tokens to maintain consistent styling across the application.
+- **Dynamic Routing:** Use Next.js dynamic routes to support different media types, genres, and individual content pages.
 
 ---
 
@@ -184,7 +244,7 @@ NEXT_PUBLIC_API_MAIN=https://api.themoviedb.org/3
 NEXT_PUBLIC_API_TEST=https://api.themoviedb.org/3
 ```
 
-Configure your TMDB API credentials according to the authentication method implemented in the project's Axios configuration.
+Configure TMDB authentication credentials according to the authentication method implemented in the project's Axios configuration.
 
 5. Start the development server:
 
@@ -216,16 +276,19 @@ npm start
 
 ## Application Routes
 
-| Route                | Description                    |
-| -------------------- | ------------------------------ |
-| `/`                  | Home page                      |
-| `/media/[type]`      | Browse movies or TV shows      |
-| `/media/[type]/[id]` | Movie or TV show details       |
-| `/person/[id]`       | Person details                 |
-| `/popular`           | Popular media                  |
-| `/search`            | Search results                 |
-| `/trending`          | Trending overview              |
-| `/trending/[type]`   | Trending content by media type |
+| Route                        | Description                          |
+| ---------------------------- | ------------------------------------ |
+| `/`                          | Home page                            |
+| `/media/[type]`              | Browse movies or TV shows            |
+| `/media/[type]/[id]`         | Movie or TV show details             |
+| `/person/[id]`               | Person details                       |
+| `/category`                  | Browse movie and TV show genres      |
+| `/category/[type]/[genreId]` | Browse media by genre                |
+| `/popular`                   | Popular movies and TV shows overview |
+| `/popular/[type]`            | Popular content by media type        |
+| `/search`                    | Search results and genre discovery   |
+| `/trending`                  | Trending overview                    |
+| `/trending/[type]`           | Trending content by media type       |
 
 ---
 
@@ -235,12 +298,15 @@ ClineVerse uses the [TMDB API](https://developer.themoviedb.org/docs) to retriev
 
 The application uses TMDB endpoints for:
 
-- Movie discovery and trending content
-- TV show discovery and trending content
-- Multi-search and category-specific search
-- Movie and TV show details
-- Credits and cast information
-- Person details
+- Movie discovery and trending content.
+- TV show discovery and trending content.
+- Popular movies and TV shows.
+- Movie and TV show genre lists.
+- Genre-based movie and TV show discovery.
+- Multi-search and category-specific search.
+- Movie and TV show details.
+- Credits and cast information.
+- Person details.
 
 All media metadata and images are provided by TMDB.
 
@@ -248,9 +314,7 @@ All media metadata and images are provided by TMDB.
 
 ## Build & Deployment
 
-The project has successfully passed a production build using Next.js 15.5.3.
-
-The production build includes both statically generated and dynamically rendered routes.
+ClineVerse uses Next.js production build tooling to generate an optimized application.
 
 To verify the project locally, run:
 
@@ -258,16 +322,23 @@ To verify the project locally, run:
 npm run build
 ```
 
+The build process checks the application for production compilation issues and generates the optimized output.
+
+For deployment, configure the required environment variables in the hosting environment before building the application.
+
 ---
 
 ## Git Workflow
 
-The project uses separate branches for stable and ongoing development:
+The project uses a branch-based workflow to organize development and feature integration.
 
-- **main:** Stable branch.
-- **dev:** Development branch containing the latest project changes.
+- **main:** Stable branch containing production-ready changes.
+- **dev:** Main development branch.
+- **Feature Branches:** Dedicated branches for implementing new features, improvements, and refactoring.
 
-New features and improvements are developed on `dev` before being considered for the stable branch.
+New features are developed independently and integrated into the development branch through Pull Requests.
+
+Pull Requests provide an opportunity to review code changes before merging them into the shared development branch.
 
 ---
 
@@ -277,7 +348,7 @@ Environment-specific configuration is stored in local environment files.
 
 - `.env.local` should never be committed to the repository.
 - Do not commit API credentials or private access tokens.
-- Variables prefixed with `NEXT_PUBLIC_` are exposed to client-side code and should not contain private secrets.
+- Variables prefixed with `NEXT_PUBLIC_` are exposed to client-side code and must not contain private secrets.
 - Keep `.env*` files out of version control, except for intentionally shared example files such as `.env.example`.
 - For production environments, sensitive API credentials should be handled through a server-side API layer when required.
 
