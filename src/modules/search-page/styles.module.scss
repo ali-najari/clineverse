@@ -5,27 +5,49 @@
   min-height: 100%;
   padding: 30px 10px 50px;
 
-  &__initial {
+  &__categories {
     display: flex;
-    min-height: 340px;
     flex-direction: column;
+    gap: 35px;
+    padding: 35px 0;
+  }
+
+  &__categoriesHeader {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
-    text-align: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 
     h1 {
-      color: $text-primary;
-      font-size: 26px;
+      color: $white;
+      font-size: clamp(26px, 3vw, 36px);
       font-weight: 700;
     }
 
     p {
-      max-width: 420px;
       color: $gray-400;
       font-size: 14px;
       line-height: 1.7;
     }
+  }
+
+  &__eyebrow {
+    color: $primary;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  &__categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
 
   &__header {
@@ -79,20 +101,41 @@
   }
 }
 
+@media (max-width: $tablet) {
+  .searchPage {
+    &__categoryGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
 @media (max-width: $mobile) {
   .searchPage {
     padding-top: 20px;
 
-    &__initial {
-      min-height: 280px;
+    &__categories {
+      gap: 25px;
+      padding-top: 25px;
+    }
 
+    &__categoriesHeader {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__heading {
       h1 {
-        font-size: 21px;
+        font-size: 24px;
       }
 
       p {
         font-size: 13px;
       }
+    }
+
+    &__categoryGrid {
+      grid-template-columns: 1fr;
+      gap: 15px;
     }
 
     &__header {

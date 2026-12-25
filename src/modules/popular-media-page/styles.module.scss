@@ -1,0 +1,145 @@
+@use "../../shared/sass/colors" as *;
+@use "../../shared/sass/variables" as *;
+
+.mainWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  padding: 25px;
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 180px;
+  padding: 30px;
+  border: 1px solid $border-color;
+  border-radius: 20px;
+  background: linear-gradient(
+    120deg,
+    $gray-800 0%,
+    $gray-900 75%,
+    $video-player-bg 100%
+  );
+}
+
+.introContent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h1 {
+    color: $white;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+
+    span {
+      color: $primary;
+    }
+  }
+
+  p {
+    color: $gray-400;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+.eyebrow,
+.sectionEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $primary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.resultsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.resultsHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  h2 {
+    margin-top: 8px;
+    color: $white;
+    font-size: clamp(20px, 2vw, 27px);
+  }
+}
+
+.resultsCount {
+  color: $gray-400;
+  font-size: 12px;
+}
+
+.statusMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 180px;
+  padding: 30px 20px;
+  border: 1px solid $border-color;
+  border-radius: 15px;
+  color: $gray-400;
+  text-align: center;
+  background: $surface;
+
+  button {
+    padding: 9px 18px;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    color: $primary;
+    background: $gray-800;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $primary;
+    }
+  }
+}
+
+.gridWrapper {
+  position: relative;
+  transition:
+    filter 0.25s ease,
+    opacity 0.25s ease;
+
+  &.isUpdating {
+    filter: blur(0.5px);
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@media (max-width: $tablet) {
+  .mainWrapper {
+    padding: 20px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .mainWrapper {
+    padding: 14px;
+    gap: 25px;
+  }
+
+  .pageIntro {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .introContent p {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,57 @@
+@use "../../../../shared/sass/colors" as *;
+
+.previewSection {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+
+  h3 {
+    margin-top: 8px;
+    color: $white;
+    font-size: clamp(18px, 2vw, 23px);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: $primary;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: $primary-light;
+    }
+  }
+}
+
+.sectionEyebrow {
+  color: $primary;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.statusMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+
+  border: 1px solid $border-color;
+  border-radius: 15px;
+
+  color: $gray-400;
+  background: $surface;
+  font-size: 13px;
+}
